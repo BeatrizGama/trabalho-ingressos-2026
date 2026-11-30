@@ -19,7 +19,6 @@ O destaque do projeto é o **controle de concorrência**: quando várias pessoas
 | `servidor.py` | Implementa as 10 funções, guarda os dados e escuta na porta 50051 |
 | `cliente.py` | Menu de texto que chama as funções remotas |
 | `teste_concorrencia.py` | 10 clientes tentando comprar o mesmo assento ao mesmo tempo |
-| `socket_eco/` | Exemplo com socket TCP "puro", para comparar com o que o gRPC faz por nós |
 | `dados.json` | Criado pelo servidor na primeira execução; guarda eventos e ingressos |
 
 ---
@@ -129,7 +128,7 @@ MESMO assento! (condição de corrida)      assento. A trava funcionou.
 ## Justificativas das escolhas de implementação
 
 **Por que gRPC (e não socket puro, XML-RPC ou Java RMI)?**
-- Com socket puro, teríamos que inventar um protocolo de mensagens e converter tudo à mão (veja `socket_eco/`). O RPC esconde isso e permite chamar funções remotas como se fossem locais, que é a ideia de transparência estudada na disciplina.
+- Com socket puro, teríamos que inventar um protocolo de mensagens e converter tudo à mão. O RPC esconde isso e permite chamar funções remotas como se fossem locais, que é a ideia de transparência estudada na disciplina.
 - O gRPC gera o stub do cliente e o esqueleto do servidor automaticamente a partir de um contrato (`.proto`), exatamente o papel dos stubs descritos na teoria de RPC.
 - Ele é independente de linguagem e sistema operacional: o mesmo `.proto` funciona com servidor no Windows e cliente no Linux.
 - É a tecnologia de RPC mais usada atualmente no mercado (Google, Netflix, Kubernetes). XML-RPC seria mais simples, mas é antigo e envia XML, que é bem maior. Java RMI só funciona entre programas Java.
